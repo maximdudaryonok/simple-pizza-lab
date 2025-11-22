@@ -1,18 +1,42 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import cartReducer from "./cartSlice";
-import { persistStore } from "redux-persist";
+import { ordersReducer } from "./ordersSlice";
+import { persistStore, persistReducer } from "redux-persist";
+import storage from "redux-persist/lib/storage"; 
+
+
+const rootReducer = combineReducers({
+  cart: cartReducer,
+  orders: ordersReducer,
+});
+
+
+const persistConfig = {
+  key: "root",
+  storage,
+  whitelist: ["orders", "cart"],
+};
+
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
-    reducer: {
-        cart: cartReducer,
-    },
-    middleware: (getDefaultMiddleware) => {
-        return getDefaultMiddleware({
-            serializableCheck:{
-                ignoredActions: ['persist/PERSIST'],
-            },
-        });
-    },
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) => {
+    return getDefaultMiddleware({
+      serializableCheck: {
+       
+        ignoredActions: [
+          "persist/PERSIST",
+          "persist/REHYDRATE",
+          "persist/REGISTER",
+          "persist/PURGE",
+          "persist/FLUSH",
+          "persist/PAUSE",
+        ],
+      },
+    });
+  },
 });
 
 export const persistor = persistStore(store);
