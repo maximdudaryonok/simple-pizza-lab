@@ -10,7 +10,7 @@ export const orderLoader = async ({ params }: { params: Params }) => {
   const { orderId } = params;
   await onStoreReady();
   const { items } = store.getState().orders;
-  console.log("Current items in store:", items); // Check if this is empty
+  console.log("Current items in store:", items); 
   console.log("Looking for ID:", orderId);
   const matchingOrder = items.find((item) => item.id === orderId);
   if (!matchingOrder) {
@@ -25,7 +25,7 @@ const Order = () => {
     <div className="my-6">
       <BackBtn to={"/menu"}>Back to menu</BackBtn>
       <h2 className="text-3xl text-center my-4">Order #{order.id}</h2>
-      <div className="card bg-base-100 p-4">
+      <div className="card p-4">
         <div className="card-body gap-8">
           <div className="mx-5 card-title">Items</div>
           {order.items.map((item) => {
