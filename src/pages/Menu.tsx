@@ -6,16 +6,16 @@ const QuantifiedMenuItem = withQuantity(MenuItem);
 
 const Menu = () => {
   return (
-    <>
-      <h2 className="text-3xl text-center my-4">
-        Pick what you crave for today
+    <div className="max-w-4xl mx-auto px-4 pb-12">
+      <h2 className="pageTitle">
+        Pick what you crave
       </h2>
-      <ul className="flex w-full flex-col gap-4">
+      <ul className="grid grid-cols-1 gap-6">
         {MENU_ITEMS.map((item) => {
           return <QuantifiedMenuItem key={item.id} item={item} />;
         })}
       </ul>
-    </>
+    </div>
   );
 };
 

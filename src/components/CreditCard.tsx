@@ -131,7 +131,7 @@ const CreditCard: FC<CreditCardProps> = ({ submitHandler }) => {
             <input
               type="tel"
               name="expiry"
-              className={`${inputStyle} w-full`}
+              className={`${inputStyle} w-full`} 
               placeholder="MM/YY"
               pattern="^(0[1-9]|1[0-2])\/\d{2}$"
               required

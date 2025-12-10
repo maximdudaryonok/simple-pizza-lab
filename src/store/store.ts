@@ -4,6 +4,7 @@ import { ordersReducer } from "./ordersSlice";
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage"; 
 
+
 const rootReducer = combineReducers({
   cart: cartReducer,
   orders: ordersReducer,
@@ -23,8 +24,7 @@ export const store = configureStore({
   reducer: persistedReducer, 
   middleware: (getDefaultMiddleware) => {
     return getDefaultMiddleware({
-      serializableCheck: {
-       
+      
         ignoredActions: [
           "persist/PERSIST",
           "persist/REHYDRATE",
